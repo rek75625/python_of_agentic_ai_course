@@ -87,7 +87,7 @@ print(list(enumerate(colors, start=1)))
 # Output: [(1, 'Red'), (2, 'Green')]
 
 # Example 3
-fruits = ["Apple", "Mango", "Banana"]
+fruits = ["Apples", "Mangoes", "Bananas"]
 for index, fruit in enumerate(fruits):
     print(index, fruit)
 # Output:

@@ -9,8 +9,8 @@ They can be of any length and can contain letters, numbers, symbols, and spaces.
 # Creating a String in Python
 # Here’s how a string in Python can be created:
 
-message1 = "I am a string"
-message2 = 'I am also a string'
+message1 = "I am The King of Muslim World Imran Ahmed Khan Naizi"
+message2 = 'I am also The King Imran Khan'
 
 # Other data types such as integers, float, and booleans can also be strings if they are wrapped in quotes:
 
@@ -47,9 +47,7 @@ name = "phillis"
 # Multi-line Strings in Python
 # A string in Python can be long or short. For longer text, a multi-line string can be used. Multi-line strings begin and end with three single or double quotes:
 
-my_string = """This is a
-multi-line
-string."""
+my_string = """This is a multi-line string."""
 
 
 # Escape Characters in a String in Python
@@ -114,10 +112,97 @@ if "World" in new_combo:
 # Comparing Strings in Python
 # Python can use comparison operators to compare the contents of two strings. The operators behave as they do with numeric arguments:
 
-# Operator  Term                    Description
+# OperatorS  Term                    Description
 # ==        Equal                   Returns True if two strings are equal.
 # !=        Not equal               Returns True if two strings are not equal.
 # <         Less than               Returns True if the left string is lexically prior to the right string.
 # >         Greater than            Returns True if the left string comes lexically after the right string.
 # <=        Less than or equal to   Returns True if the left string is equal to or lexically prior to the right string.
-# >=        Greater than or equal to Returns True if the left string is equal to or comes lexically after the right string.
+# >=        Greater than equal to Returns True if the left string is equal to or comes lexically after the right string.
+
+# ==========================================
+# 1. String Formatting (f-strings & .format)
+# ==========================================
+
+name = "Ali"
+score = 95
+
+# Modern & recommended way: f-strings
+greeting = f"Hello {name}, your score is {score}!"
+print(greeting)  # Output: Hello Ali, your score is 95!
+
+# Math or expressions inside f-strings
+print(f"Next year you will aim for {score + 5}%.")  # Output: Next year you will aim for 100%.
+
+# Older way: .format() method
+old_style = "Hello {}, your score is {}!".format(name, score)
+print(old_style)  # Output: Hello Ali, your score is 95!
+
+
+# ==========================================
+# 2. Comparing Strings in Python
+# ==========================================
+
+word1 = "apple"
+word2 = "banana"
+word3 = "Apple"
+
+print(word1 == "apple")  # True  (Exact match)
+print(word1 != word2)    # True  (Different strings)
+print(word1 < word2)     # True  ('a' comes before 'b' alphabetically)
+
+# Note: Capital letters have lower ASCII values than lowercase letters!
+print(word3 < word1)     # True  ('A' comes before 'a' in ASCII order)
+
+
+# ==========================================
+# 3. Common Built-in String Methods
+# ==========================================
+# Remember: Strings are immutable, so these return NEW strings!
+
+raw_text = "   python programming is fun!   "
+
+# Changing case
+print(raw_text.upper())       # "   PYTHON PROGRAMMING IS FUN!   "
+print(raw_text.title())       # "   Python Programming Is Fun!   "
+
+# Removing extra whitespace from start and end
+clean_text = raw_text.strip()
+print(clean_text)             # "python programming is fun!"
+
+# Replacing parts of a string
+updated_text = clean_text.replace("fun", "powerful")
+print(updated_text)           # "python programming is powerful!"
+
+# Splitting a string into a list of words
+words_list = clean_text.split(" ")
+print(words_list)             # ['python', 'programming', 'is', 'fun!']
+
+# Joining a list of strings back into one string
+joined_text = "-".join(words_list)
+print(joined_text)            # "python-programming-is-fun!"
+
+
+# ==========================================
+# 4. Proving String Immutability
+# ==========================================
+
+city = "Lahore"
+# city[0] = "B"  # TypeError: 'str' object does not support item assignment
+
+# To "change" it, you must create a new string using slicing + concatenation
+new_city = "B" + city[1:]
+print(new_city)  # Output: Bahore
+print(city)      # Output: Lahore (Original remains unchanged)
+
+
+# ==========================================
+# 5. Negative Indexing & Step Slicing
+# ==========================================
+
+language = "Python"
+
+print(language[-1])    # 'n' (Last character)
+print(language[-2:])   # 'on' (Last two characters)
+print(language[::-1])  # 'nohtyP' (Reverses the entire string!)
+

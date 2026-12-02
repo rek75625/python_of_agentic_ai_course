@@ -14,7 +14,7 @@ If the expression evaluates to False then the indented code following the if sta
 the program executes the next line of code which is indented at the same level as the if statement.
 """
 
-test_value = 100
+test_value = 1000
 
 if test_value > 1:
   print("This code is executed!")
