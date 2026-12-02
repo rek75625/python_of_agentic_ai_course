@@ -210,7 +210,5 @@ first, *rest = [100, 200, 300, 400]
 print("Unpacked:", x, y, z, "| First & Rest:", first, rest)
 
 # Nested Lists (2D Matrix)
-grid = [[1,2,3],[4,5,6],
-  [7, 8, 9]
-]
+grid = [[1,2,3],[4,5,6],[7, 8, 9]]
 print("Center element of 3x3 grid:", grid[1][1])  # Output: 5
