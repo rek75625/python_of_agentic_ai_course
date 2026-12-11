@@ -8,13 +8,19 @@ class Bank:
     def add_branch(self, branch):
         self.branches.append(branch)
         
-    def find_branch(self,branch_name):
-        if branch_name in self.branches:
-            return branch_name
+    def find_branch(self, branch_name):
+        for branch in self.branches:
+            if branch.branch_name == branch_name:
+                return branch
+        return None
         
-    def remove_branch(self,branch_name):
-        if branch_name in self.branches:
-            return self.branches.remove(branch_name)
+    def remove_branch(self, branch_name):
+        branch = self.find_branch(branch_name)
+
+        if branch:
+            self.branches.remove(branch)
+            return True
+        return False
 
     def bank_metadata(self):
         branch_list = [f"{b.branch_name} ({b.branch_code})" for b in self.branches]
@@ -97,7 +103,7 @@ class Customer:
         self.customer_phone = phoneNumber
         
     def updateAddress(self,address):
-        self.customer_phone = address
+        self.customer_address = address
 
 
 customer1 = Customer(
@@ -146,11 +152,14 @@ class Account:
         return self.__account_no
 
     def deposit(self, amount):
+        amount = float(amount)
+
         if amount <= 0:
             print("Deposit amount must be greater than Rs. 0.")
-            return
+            return False
+        
         self.__balance += amount
-        print(f"Deposited Rs. {amount:,.2f}. New Balance: Rs. {self.__balance:,.2f}")
+        return True
 
     def withdraw(self, amount):
         if amount <= 0:
@@ -175,8 +184,11 @@ class Account:
     
     def transfer(self, target_account, amount):
         if self.withdraw(amount):
-            target_account.deposit(amount)
-            print(f"Transferred Rs. {amount:,.2f} from {self.__account_no} to {target_account.account_no}.")
+            if target_account.deposit(amount):
+                print("Transfer successful!")
+                return True
+
+        return False
 
 
 # --- Execution ---
@@ -224,9 +236,19 @@ class Loan:
     def loan_type(self):
         return self.__loan_type
     
-    def repayOrInInstatement(self,amountRepay):
-        if amountRepay > 0:
-            self.__loan_amount -= amountRepay
+    def repay_loan(self, amount):
+        amount = float(amount)
+
+        if amount <= 0:
+            print("Repayment must be greater than zero.")
+            return False
+
+        if amount > self.__loan_amount:
+            print("Repayment exceeds outstanding loan.")
+            return False
+
+        self.__loan_amount -= amount
+        return True
 
 
 # --- Execution ---
@@ -258,10 +280,12 @@ class AccountHolder:
             f"Customer ID: {self.customer_id} | Account No: {self.account_no}"
         )
     
-    def change_ownership(self,ownership):
-        if self.change_ownership == "Primary":
-            self.change_ownership = ownership
-        return ownership
+    def change_ownership(self, ownership):
+        if self.ownership_role == "Primary":
+            self.ownership_role = ownership
+            return True
+
+        return False
 
 
 # --- Execution ---
@@ -303,10 +327,14 @@ class LoanBorrower:
             f"Customer ID: {self.customer_id} | Loan ID: {self.loan_id}"
         )
         
-    def change_barrow_role(self,barrow_role):
-        if self.borrower_role == "Primary":
-            self.borrower_role = barrow_role
-        return barrow_role
+    def change_borrower_role(self, borrower_role):
+        allowed_roles = ["Primary", "Joint"]
+
+        if borrower_role not in allowed_roles:
+            return False
+
+        self.borrower_role = borrower_role
+        return True
 
 # --- Execution ---
 loan_borrower1 = LoanBorrower(
