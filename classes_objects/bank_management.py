@@ -357,3 +357,705 @@ loan_borrower3 = LoanBorrower(
     borrower_role="Primary",
 )
 loan_borrower3.loan_borrower_metadata()
+
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+cur = con.cursor()
+
+# cur.execute("""
+#             CREATE TABLE players
+#             (name TEXT, score INTEGER)
+#             """)
+
+# cur.execute("""
+#   CREATE TABLE IF NOT EXISTS players
+#   (name TEXT, score INTEGER)
+# """)
+
+cur.execute("""
+    CREATE TABLE players (
+        id INTEGER PRIMARY KEY,
+        name TEXT,
+        score INTEGER
+    )
+""")
+
+# Insert records
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ali', 90)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Ahmed', 85)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players (name, score)
+#     VALUES ('Sara', 95)
+# """)
+
+# cur.execute("""
+#     INSERT INTO players
+#     VALUES (NULL, 'Emil', 120),
+#            (NULL, 'Tobias', 95),
+#            (NULL, 'Linus', 150)
+# """)
+
+names = ["Emil", "Tobias", "Linus", "Ali", "Ahmad", "Sara", "Kamran", "Bilal", "Abubakr"]
+scores = [120, 95, 150, 90, 85, 80, 110, 100, 130]
+players = [(None,name, score) for name, score in zip(names,scores)]
+
+sql = """ 
+      INSERT INTO players VALUES (?, ?, ?) 
+      """
+cur.executemany(
+    sql,
+    # [(None, name, score) for name, score in zip(names, scores)]
+    players
+)
+
+con.commit()
+
+# cur.execute("""
+#   SELECT name FROM sqlite_master
+# """)
+
+cur.execute("SELECT * FROM players")
+print(cur.fetchall())
+
+con.close()
+
