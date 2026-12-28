@@ -746,6 +746,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "google-genai" },
+    { name = "openai" },
     { name = "openai-agents" },
     { name = "psycopg2-binary" },
     { name = "pydantic" },
@@ -755,6 +756,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "google-genai", specifier = ">=3.6.1" },
+    { name = "openai", specifier = ">=3.60.0" },
     { name = "openai-agents", specifier = ">=0.26.0" },
     { name = "psycopg2-binary", specifier = ">=2.9.13" },
     { name = "pydantic", specifier = ">=2.14.4" },
